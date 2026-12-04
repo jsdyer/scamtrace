@@ -106,6 +106,7 @@
           "title": "City directs sticker reports to Van311",
           "detail": "Vancouver said it did not text parking fines or use QR codes for parking payments. It asked people to report suspicious stickers through Van311 so staff could remove them.",
           "publisher": "City of Vancouver",
+          "coverage": {"publisher": "CityNews Vancouver", "url": "https://vancouver.citynews.ca/2026/06/19/vancouver-parking-scamps-fake-qr-codes-texts/"},
           "source": "https://vancouver.ca/news-calendar/parking-ticket-text-and-qr-code-scams-june-2026.aspx"
         }
       ],

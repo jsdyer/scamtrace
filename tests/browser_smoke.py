@@ -73,6 +73,8 @@ def main():
                 page.wait_for_function("document.querySelector('#case-title').textContent.includes('Vancouver')")
                 assert page.locator("#sector").input_value() == ""
                 assert page.locator(".case-context").is_hidden()
+                assert page.locator(".timeline a").first.get_attribute("href").startswith("https://vancouver.ca/")
+                assert page.get_by_role("link", name="News coverage in CityNews Vancouver").is_visible()
                 assert page.get_by_role("link", name="Link to case").get_attribute("href").endswith("/scamtrace/#case=vancouver-parking")
                 page.go_back()
                 page.wait_for_function("document.querySelector('#case-title').textContent.includes('Green P')")

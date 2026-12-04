@@ -66,6 +66,10 @@ function recordEvent(event) {
   meta.append(time, element("span", event.dateKind));
   item.append(meta, element("h4", event.title), element("p", event.detail),
     link(event.publisher + " ↗", event.source));
+  if (event.coverage) {
+    item.append(document.createTextNode(" · "),
+      link("News coverage in " + event.coverage.publisher + " ↗", event.coverage.url));
+  }
   return item;
 }
 
