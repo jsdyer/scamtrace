@@ -5,6 +5,9 @@ const register = byId("case-list");
 const dossier = byId("dossier");
 const search = byId("search");
 const outcome = byId("outcome");
+const sector = byId("sector");
+const heading = document.querySelector("h1");
+const originalHeading = heading.textContent;
 const observations = new Map();
 let edition;
 let selected;
@@ -35,9 +38,9 @@ function readCase() {
 function caseSelection(item) {
   selected = item.id;
   render();
-  const heading = byId("case-title");
-  heading?.focus({ preventScroll: true });
-  if (matchMedia("(max-width: 760px)").matches) heading?.scrollIntoView({ block: "start" });
+  const caseHeading = byId("case-title");
+  caseHeading?.focus({ preventScroll: true });
+  if (matchMedia("(max-width: 760px)").matches) caseHeading?.scrollIntoView({ block: "start" });
 }
 
 function renderList(visible) {
@@ -143,7 +146,7 @@ function renderCase(item) {
   const title = element("h2", item.title);
   title.id = "case-title";
   title.tabIndex = -1;
-  const topic = element("p", item.sector + "  /  " + item.place, "topic");
+  const topic = element("p", item.sector + "  /  " + item.place + "  /  Reviewed " + formatDate(item.reviewed || edition.reviewed), "topic");
   const label = element("span", item.outcome, "status-label");
   const intro = element("p", item.summary, "summary");
   const domains = element("div", undefined, "domains");
@@ -160,31 +163,52 @@ function renderCase(item) {
   download.type = "button";
   download.addEventListener("click", () => exportCase(item));
   const actions = element("div", undefined, "actions");
-  actions.append(download, link("Link to case", caseUrl(item.id)));
+  const share = new URL("./", location.href);
+  share.hash = new URLSearchParams({ case: item.id }).toString();
+  actions.append(download, link("Link to case", share.href));
+  const related = edition.cases.filter(other => other.id !== item.id && other.sector === item.sector);
+  const more = element("nav", undefined, "task-entries");
+  more.setAttribute("aria-label", "More cases");
+  for (const other of related) more.append(link(other.title, caseUrl(other.id)));
+  const back = link("Back to search", "#search");
+  back.addEventListener("click", event => {
+    event.preventDefault();
+    search.focus();
+    search.scrollIntoView({ block: "center" });
+  });
+  more.append(back);
   dossier.removeAttribute("aria-label");
   dossier.setAttribute("aria-labelledby", "case-title");
   dossier.replaceChildren(topic, title, label, intro, domains, element("h3", "Evidence timeline"),
-    timeline, gap, notebook(item), actions);
+    timeline, gap, more, notebook(item), actions);
 }
 
 function render() {
-  const visible = filterCases(edition.cases, search.value, outcome.value);
+  const visible = filterCases(edition.cases, search.value, outcome.value, sector.value);
   if (!visible.some(item => item.id === selected)) selected = visible[0]?.id;
   const current = visible.find(item => item.id === selected);
   byId("count").textContent = visible.length + " of " + edition.cases.length;
-  byId("reset").hidden = !(search.value || outcome.value);
+  byId("reset").hidden = !(search.value || outcome.value || sector.value);
+  if (document.body.dataset.case) {
+    const onPreset = selected === document.body.dataset.case;
+    heading.textContent = onPreset ? originalHeading : "Canadian Scam Warnings and Takedown Records";
+    document.querySelector(".case-context").hidden = !onPreset;
+    document.querySelector('[aria-label="Public records"]').hidden = !onPreset;
+    document.querySelector(".case-context + p").hidden = !onPreset;
+  }
   renderList(visible);
   if (current) renderCase(current);
   else {
     dossier.removeAttribute("aria-labelledby");
     dossier.setAttribute("aria-label", "Search result");
-    dossier.replaceChildren(element("h2", "No matching case files"), element("p", "Clear the filters or try another organization, sector or domain."));
+    dossier.replaceChildren(element("h2", "No matching case files"), element("p", "Try another spelling or clear the filters. This collection covers selected notices only."));
   }
 }
 
 function restoreCase() {
   search.value = "";
   outcome.value = "";
+  sector.value = "";
   selected = readCase();
   render();
 }
@@ -193,10 +217,10 @@ async function start() {
   const response = await fetch("./data/cases.json");
   if (!response.ok) throw new Error("Register unavailable");
   edition = await response.json();
+  for (const value of [...new Set(edition.cases.map(item => item.sector))].sort()) sector.add(new Option(value, value));
   for (const value of [...new Set(edition.cases.map(item => item.outcome))].sort()) outcome.add(new Option(value, value));
   byId("reviewed").textContent = formatDate(edition.reviewed);
-  restoreCase();
-  for (const [control, type] of [[search, "input"], [outcome, "change"]]) {
+  for (const [control, type] of [[search, "input"], [outcome, "change"], [sector, "change"]]) {
     control.addEventListener(type, () => {
       render();
       // Search terms stay out of the shared URL. A selected case link must match the view.
@@ -204,8 +228,23 @@ async function start() {
     });
   }
   byId("reset").addEventListener("click", () => { restoreCase(); search.focus(); });
-  window.addEventListener("hashchange", restoreCase);
-  window.addEventListener("popstate", restoreCase);
+  function followCase() {
+    restoreCase();
+    if (location.hash.startsWith("#case=") && selected) {
+      byId("case-title").focus({ preventScroll: true });
+      dossier.scrollIntoView({ block: "start" });
+    }
+  }
+  window.addEventListener("hashchange", followCase);
+  followCase();
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest("a[href]");
+    if (anchor?.hash.startsWith("#case=") && anchor.href === location.href &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      followCase();
+    }
+  });
 }
 
 start().catch(() => {

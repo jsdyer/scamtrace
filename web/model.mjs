@@ -6,12 +6,13 @@ function normalize(text) {
   return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("[.]", ".");
 }
 
-export function filterCases(cases, query = "", outcome = "") {
+export function filterCases(cases, query = "", outcome = "", sector = "") {
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
   return cases.filter(item => {
+    if (sector && item.sector !== sector) return false;
     if (outcome && item.outcome !== outcome) return false;
     const haystack = normalize([item.title, item.place, item.sector, item.outcome,
-      item.summary, ...item.domains, ...item.events.map(event => event.publisher)].join(" "));
+      item.summary, ...item.domains, ...item.events.flatMap(event => [event.publisher, event.date, event.title, event.detail])].join(" "));
     return words.every(word => haystack.includes(word));
   });
 }

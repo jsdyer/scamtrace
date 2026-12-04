@@ -1,8 +1,8 @@
 {
-  "reviewed": "2026-11-22",
+  "reviewed": "2026-12-04",
   "cases": [
     {
-      "id": "capilano", "title": "Capilano Suspension Bridge Park", "place": "North Vancouver, BC", "sector": "Attraction tickets", "outcome": "Warning issued",
+      "reviewed": "2026-11-22", "id": "capilano", "title": "Capilano Suspension Bridge Park", "place": "North Vancouver, BC", "sector": "Attraction tickets", "outcome": "Warning issued",
       "summary": "The park identifies two unauthorized ticket domains by name and warns visitors about advertisements using its identity.",
       "domains": ["capilanobridge.com", "capbridge.ltd"],
       "events": [
@@ -11,7 +11,7 @@
       "gap": "The park’s notice gives no first-report date, registrar response or date either domain was suspended. A warning alone gives no time-to-removal measurement."
     },
     {
-      "id": "rotor", "title": "Rotor Investments brand hijacking", "place": "Manitoba", "sector": "Investment services", "outcome": "Site action confirmed",
+      "reviewed": "2026-11-22", "id": "rotor", "title": "Rotor Investments brand hijacking", "place": "Manitoba", "sector": "Investment services", "outcome": "Site action confirmed",
       "summary": "The Manitoba Securities Commission identified a suspended website that had used the name of a real Canadian company.",
       "domains": ["rotorinvestments.ca"],
       "events": [
@@ -20,7 +20,7 @@
       "gap": "The alert establishes suspension by November 16. It does not identify the first report, the suspension date or who requested it."
     },
     {
-      "id": "green-p", "title": "Green P parking payment redirects", "place": "Toronto, ON", "sector": "Parking payments", "outcome": "Referral process documented",
+      "reviewed": "2026-11-22", "id": "green-p", "title": "Green P parking payment redirects", "place": "Toronto, ON", "sector": "Parking payments", "outcome": "Referral process documented",
       "summary": "Stickers on public parking machines redirected people attempting to pay. The Toronto Parking Authority describes who receives the reports.",
       "domains": [],
       "events": [
@@ -29,7 +29,7 @@
       "gap": "The notice describes the reporting chain but supplies no incident count or referral-to-closure dates. A municipal records lead is the parking authority’s incident/referral log for the period covered by its May warning."
     },
     {
-      "id": "rom", "title": "Royal Ontario Museum ticket warnings", "place": "Toronto, ON", "sector": "Attraction tickets", "outcome": "Warning issued",
+      "reviewed": "2026-11-22", "id": "rom", "title": "Royal Ontario Museum ticket warnings", "place": "Toronto, ON", "sector": "Attraction tickets", "outcome": "Warning issued",
       "summary": "The museum warns visitors about unofficial websites offering false or unauthorized ticket discounts.",
       "domains": [],
       "events": [
@@ -38,7 +38,7 @@
       "gap": "There is no domain-level disposition or first complaint date in this notice. Counts of counterfeit-ticket inquiries would describe a different outcome from confirmed site removals."
     },
     {
-      "id": "cra", "title": "Canada Revenue Agency impersonation", "place": "Canada", "sector": "Government services", "outcome": "Aggregate removals reported",
+      "reviewed": "2026-11-22", "id": "cra", "title": "Canada Revenue Agency impersonation", "place": "Canada", "sector": "Government services", "outcome": "Aggregate removals reported",
       "summary": "CRA describes a recurring program to remove phishing websites that impersonate the agency.",
       "domains": [],
       "events": [
@@ -48,7 +48,7 @@
       "gap": "An existing monthly table underlying the December 2025 figure, including its definition of a website and reporting period, would supply a measurable baseline. The two announcements have overlapping coverage."
     },
     {
-      "id": "csa", "title": "Investment website disruption program", "place": "Canada", "sector": "Investment services", "outcome": "Aggregate removals reported",
+      "reviewed": "2026-11-22", "id": "csa", "title": "Investment website disruption program", "place": "Canada", "sector": "Investment services", "outcome": "Aggregate removals reported",
       "summary": "Canadian securities regulators publish cumulative counts of investment platforms and crypto scam sites they helped deactivate.",
       "domains": [],
       "events": [
@@ -58,7 +58,7 @@
       "gap": "The annual page gives 11,728 sites. Its prose refers to more than 19,860 associated URLs and its graphic gives 19,680 URLs deactivated. A reconciliation of those units and the counts of referrals by outcome would clarify the series."
     },
     {
-      "id": "canadianhq", "title": "CanadianHQ marketplace shutdown", "place": "Québec and federal", "sector": "Phishing services", "outcome": "Site action confirmed",
+      "reviewed": "2026-11-22", "id": "canadianhq", "title": "CanadianHQ marketplace shutdown", "place": "Québec and federal", "sector": "Phishing services", "outcome": "Site action confirmed",
       "summary": "The CRTC traced a marketplace supplying phishing and spam services. Its public notices and a completed access request document separate steps.",
       "domains": [],
       "events": [
@@ -68,6 +68,219 @@
       ],
       "record": "https://coolcode.ca/atip/#q=A-2021-00059&institution=crtc&year=2024&record=crtc%2C2024%2C8%2CA-2021-00059",
       "gap": "The announcement confirms a shutdown but gives no exact shutdown day. The 53-page release is an existing source to inspect before considering another request."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "halifax-water",
+      "title": "Halifax Water account texts",
+      "place": "Halifax, Nova Scotia",
+      "sector": "Utility bills",
+      "outcome": "Warning issued",
+      "summary": "A text about a water account prompted Halifax Water to tell customers how to check with the utility directly.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2021-02-25",
+          "dateKind": "Notice published",
+          "title": "Utility warns about account messages",
+          "detail": "At the time of this alert, Halifax Water said it did not text customers about account details. Its notice lists independent customer service contacts.",
+          "publisher": "Halifax Water",
+          "source": "https://www.halifaxwater.ca/alert/text-scam-alert"
+        }
+      ],
+      "gap": "The alert gives no incident total or website removal date."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "vancouver-parking",
+      "title": "Vancouver parking texts and QR stickers",
+      "place": "Vancouver, BC",
+      "sector": "Parking payments",
+      "outcome": "Referral process documented",
+      "summary": "One warning covers two situations. A driver receives an unexpected ticket by text, or finds a payment sticker on a meter.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2026-06-18",
+          "dateKind": "Notice published",
+          "title": "City directs sticker reports to Van311",
+          "detail": "Vancouver said it did not text parking fines or use QR codes for parking payments. It asked people to report suspicious stickers through Van311 so staff could remove them.",
+          "publisher": "City of Vancouver",
+          "source": "https://vancouver.ca/news-calendar/parking-ticket-text-and-qr-code-scams-june-2026.aspx"
+        }
+      ],
+      "gap": "The city describes how to report a sticker. The notice gives no count of websites closed."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "bc-hydro",
+      "title": "BC Hydro payment demands",
+      "place": "British Columbia",
+      "sector": "Utility bills",
+      "outcome": "Warning issued",
+      "summary": "How many people reported an attempt, and how many reported a loss? BC Hydro separates these groups in its May 2025 figures.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2019-01-18",
+          "dateKind": "Notice published",
+          "title": "More than 2,000 reports in 2018",
+          "detail": "BC Hydro put the combined losses of its customers at nearly $45,000 for the year.",
+          "publisher": "BC Hydro",
+          "source": "https://www.bchydro.com/news/press_centre/news_releases/2019/customer-scam.html"
+        },
+        {
+          "date": "2025-06-27",
+          "dateKind": "Notice published",
+          "title": "152 reports in May 2025",
+          "detail": "The utility heard from 60 customers who said they fell victim and another 92 who reported attempts. Its warning covers payment demands and false refunds.",
+          "publisher": "BC Hydro",
+          "source": "https://www.bchydro.com/news/press_centre/news_releases/2025/scam.html"
+        }
+      ],
+      "gap": "The 2018 figure covers a full year. The 2025 figures cover one month. Neither measures the number of websites involved."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "icbc",
+      "title": "ICBC driving fine texts",
+      "place": "British Columbia",
+      "sector": "Driving fines",
+      "outcome": "Warning issued",
+      "summary": "ICBC issued two warnings three months apart about text messages demanding payment.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2025-09-03",
+          "dateKind": "Notice published",
+          "title": "Drivers receive payment requests",
+          "detail": "ICBC said it did not use text links to collect payments or confirm identity.",
+          "publisher": "ICBC",
+          "source": "https://www.icbc.com/about-icbc/newsroom/2025-09-03-scam"
+        },
+        {
+          "date": "2025-12-02",
+          "dateKind": "Notice published",
+          "title": "Another warning about fines and debts",
+          "detail": "The insurer again warned drivers about texts claiming they owed fines or had outstanding debts.",
+          "publisher": "ICBC",
+          "source": "https://www.icbc.com/about-icbc/newsroom/2025-12-02-icbc-warning-customers-about-text-message-scam"
+        }
+      ],
+      "gap": "Two warnings establish repeated public advice. The people behind the messages and the number of affected drivers remain unknown."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "canada-post",
+      "title": "Canada Post counterfeit shipping labels",
+      "place": "Canada",
+      "sector": "Postal services",
+      "outcome": "Warning issued",
+      "summary": "A discounted shipping label can leave a parcel delayed or interrupted. Canada Post published a warning for both shoppers and businesses.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2026-11-23",
+          "dateKind": "Notice published",
+          "title": "Holiday shipping warning",
+          "detail": "Canada Post reported an increase in fake postage labels sold online and described the risks to shipments.",
+          "publisher": "Canada Post",
+          "source": "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2026-11-23-canada-post-issues-warning-about-counterfeit-shipping-labels"
+        }
+      ],
+      "gap": "The release cites US figures. Those figures cannot establish how many Canadian parcels carried counterfeit labels."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "ns-email",
+      "title": "Nova Scotia email warning from 2001",
+      "place": "Nova Scotia",
+      "sector": "Investment services",
+      "outcome": "Warning issued",
+      "summary": "What did an email scam look like in 2001? A provincial archive describes messages offering a share of a large overseas money transfer.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2001-06-05",
+          "dateKind": "Archive notice published",
+          "title": "Province publishes an early email alert",
+          "detail": "The messages offered a percentage for helping transfer money. Some also promised to cover travel expenses.",
+          "publisher": "Service Nova Scotia and Municipal Relations",
+          "source": "https://news.novascotia.ca/en/2001/06/05/consumer-alert-e-mails-could-be-scams"
+        }
+      ],
+      "gap": "The bulletin records the pitch. It gives no case-by-case outcome. Treat its contact details as historical."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "ns-crypto",
+      "title": "Nova Scotia crypto investment losses",
+      "place": "Nova Scotia",
+      "sector": "Investment services",
+      "outcome": "Warning issued",
+      "summary": "The provincial securities regulator warned about relationships that led to requests to invest in cryptocurrency.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2023-01-09",
+          "dateKind": "Notice published",
+          "title": "Regulator describes substantial losses",
+          "detail": "The commission reported that some individuals had lost hundreds of thousands of dollars and directed readers to check dealer registration.",
+          "publisher": "Nova Scotia Securities Commission",
+          "source": "https://news.novascotia.ca/en/2023/01/09/warning-nova-scotians-about-crypto-scams"
+        }
+      ],
+      "gap": "The warning describes reported losses. Individual recoveries and site closure dates remain unknown."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "ontario-407",
+      "title": "407 ETR toll payment reminders",
+      "place": "Ontario",
+      "sector": "Road tolls",
+      "outcome": "Warning issued",
+      "summary": "Can a real toll reminder arrive by text? The Ontario operator says it does send some reminders. Check your balance by opening the official service independently.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2026-12-04",
+          "dateKind": "Notice reviewed",
+          "title": "Operator explains its reminders",
+          "detail": "407 ETR describes genuine reminder texts alongside impersonation reports. The date here records when CoolCode read the guidance.",
+          "publisher": "407 ETR",
+          "source": "https://www.407etr.com/en/fraud-awareness"
+        }
+      ],
+      "gap": "The guidance explains the company’s practices. It cannot authenticate a particular message."
+    },
+    {
+      "reviewed": "2026-12-04",
+      "id": "maple-disruption",
+      "title": "RCMP Maple Disruption",
+      "place": "Canada",
+      "sector": "Fraud enforcement",
+      "outcome": "Aggregate removals reported",
+      "summary": "What did the RCMP count? Its two reports combine several kinds of action, including website removals and action on email accounts.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2025-12-17",
+          "dateKind": "Results published",
+          "title": "More than 3,000 actions reported",
+          "detail": "The December operation included website removals and closures of email accounts. More than 25 organizations participated.",
+          "publisher": "RCMP",
+          "source": "https://rcmp.ca/en/news/2025/12/4348581"
+        },
+        {
+          "date": "2026-11-09",
+          "dateKind": "Results published",
+          "title": "More than 10,500 actions reported",
+          "detail": "More than 50 organizations took part in the November operation. Its wider tally includes removing or blocking websites and individual URLs.",
+          "publisher": "RCMP",
+          "source": "https://rcmp.ca/en/news/2026/11/4358530"
+        }
+      ],
+      "gap": "One case can involve several actions. The totals cannot tell us how many distinct websites closed, how many victims recovered money or how quickly a report led to removal."
     }
   ]
 }

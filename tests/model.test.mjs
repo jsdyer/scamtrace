@@ -30,3 +30,11 @@ test("date formatting preserves month precision and export keeps private notes s
   assert.equal(notes[0].note, "b");
   assert.equal(saved.publicRecord, data.cases[0]);
 });
+test("filters by topic, event year and details, with individual review dates", () => {
+  assert.equal(filterCases(data.cases, "2001 overseas")[0].id, "ns-email");
+  assert.equal(filterCases(data.cases, "Van311", "", "Parking payments")[0].id, "vancouver-parking");
+  assert.equal(filterCases(data.cases, "Van311", "", "Utility bills").length, 0);
+  for (const item of data.cases) {
+    assert.ok(item.reviewed <= data.reviewed && item.events.at(-1).date <= item.reviewed);
+  }
+});

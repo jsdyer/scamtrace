@@ -15,13 +15,16 @@
 <header><div class="frame bar"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source on GitHub ↗</a></div></header>
 <main class="frame">
   <div class="masthead">
-    <div><p class="tool-name">{{TITLE}}</p><h1>Canadian Scam Warnings and Takedown Records</h1><!-- case-context --><nav class="task-entries" aria-label="Start here"><a href="#search">Search reviewed cases</a><a href="./capilano-ticket-warnings.html">Capilano Suspension Bridge Ticket Warnings</a><a href="./green-p-payment-warnings.html">Toronto Green P Parking Payment Warnings</a></nav><p>Follow the evidence behind Canadian scam warnings and website takedowns.</p></div>
-    <dl class="edition"><dt>Source review</dt><dd id="reviewed">Loading…</dd></dl>
+    <div><p class="tool-name">{{TITLE}}</p><h1>Canadian Scam Warnings and Takedown Records</h1><!-- case-context --><p>Was there a public warning? Did anyone confirm a takedown? Search by place, organization or year and read the original notice.</p>
+      <nav class="task-entries" aria-label="Example cases"><a href="#case=halifax-water">Halifax Water</a><a href="#case=vancouver-parking">Vancouver parking</a><a href="#case=maple-disruption">RCMP actions</a><a href="#case=ns-email">A scam from 2001</a></nav>
+      <p class="help">Missing from this collection? A search here cannot tell you whether a message is genuine. <a href="https://competition-bureau.canada.ca/en/fraud-and-scams/tips-and-advice/how-report-fraud-and-scams-canada">How to report fraud in Canada ↗</a></p></div>
+    <dl class="edition"><dt>Latest additions</dt><dd id="reviewed">Loading…</dd></dl>
   </div>
   <div class="layout" id="register">
     <aside class="register" aria-labelledby="index-title">
       <div class="register-heading"><h2 id="index-title">Case register</h2><span id="count" role="status"></span></div>
-      <label for="search">Search cases</label><input id="search" type="search" placeholder="Organization, domain or sector" maxlength="160">
+      <label for="search">Search cases</label><input id="search" type="search" placeholder="Try parking, ICBC or 2001" maxlength="160">
+      <label for="sector">Topic</label><select id="sector"><option value="">All topics</option></select>
       <label for="outcome">Recorded outcome</label><select id="outcome"><option value="">All outcomes</option></select>
       <button type="button" id="reset" hidden>Clear filters</button>
       <nav id="case-list" aria-label="Case files"></nav>
@@ -30,6 +33,6 @@
   </div>
   <noscript><p>This interactive register needs JavaScript. <a href="./data/cases.json">Read the complete sourced case file in JSON.</a></p></noscript>
 </main>
-<footer><div class="frame"><strong>Related research</strong><nav aria-label="Related research"><a href="https://coolcode.ca/registrarwatch/">RegistrarWatch</a><a href="https://coolcode.ca/abusepulse/">AbusePulse</a><a href="https://coolcode.ca/phishintel/">PhishIntel</a><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav>{{ISSUE_LINK}}</div></footer>
+<footer><div class="frame"><nav aria-label="Case guides"><a href="./capilano-ticket-warnings.html">Capilano ticket warnings</a><a href="./green-p-payment-warnings.html">Toronto Green P warnings</a></nav><strong>Related research</strong><nav aria-label="Related research"><a href="https://coolcode.ca/registrarwatch/">RegistrarWatch</a><a href="https://coolcode.ca/abusepulse/">AbusePulse</a><a href="https://coolcode.ca/phishintel/">PhishIntel</a><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav>{{ISSUE_LINK}}</div></footer>
 </body>
 </html>

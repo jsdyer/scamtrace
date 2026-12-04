@@ -3,12 +3,12 @@
 [Open the explorer](https://coolcode.ca/scamtrace/) to search a reviewed Canadian case register by organization, domain, sector and recorded outcome. Each entry distinguishes a venue warning, a report of a particular suspension, or a program's aggregate statistics. The user can follow the evidence back to the original public source.
 
 <!-- coolcode:guide -->
-Compare Capilano’s warning with Manitoba’s Rotor Investments alert to see which source actually confirms a domain suspension. Add dated observations to a case in the current tab and export its timeline before leaving.
+Try parking to compare Toronto and Vancouver, or search 2001 for an early Nova Scotia email warning. The RCMP’s Maple Disruption totals include several kinds of action. Open the dated notices to see what each source counted. Export your own observations before leaving the tab.
 <!-- /coolcode:guide -->
 
 ## Coverage and dates
 
-The initial edition covers attraction ticket impersonation, parking payment redirects, brand hijacking, CRA impersonation, investment website disruption and a CRTC enforcement case. The primary-source URLs, summaries, event date labels and the date this edition was reviewed are in [cases.json](web/data/cases.json). A date labelled “Notice reviewed” dates our observation of an undated public page. A publication date dates the statement, even where the actual action occurred earlier. Public outcomes reflect the cited sources at the time. This register is manually reviewed and does not test websites, attribute common operators or estimate national incidence.
+Each case carries its own review date. The edition date marks the latest register update. Search includes the public event text and dates. The initial edition covers attraction ticket impersonation, parking payment redirects, brand hijacking, CRA impersonation, investment website disruption and a CRTC enforcement case. The primary-source URLs, summaries, event date labels and the date this edition was reviewed are in [cases.json](web/data/cases.json). A date labelled “Notice reviewed” dates our observation of an undated public page. A publication date dates the statement, even where the actual action occurred earlier. Public outcomes reflect the cited sources at the time. This register is manually reviewed and does not test websites, attribute common operators or estimate national incidence.
 
 ## Use a case file
 
@@ -18,7 +18,7 @@ The web app makes no external case-data requests. The common CoolCode counter co
 
 ## Build and verify
 
-Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, then `python3 scripts/build.py`. To check the interface, install the test dependency in `tests/browser-requirements.txt` and Playwright Chromium, then run `python3 tests/browser_smoke.py`. GitHub Actions publishes the built site from main. To extend the register, add a sourced case to the JSON file, review the date labels, update the edition date and run the same checks.
+Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, then `python3 scripts/build.py`. To check the interface, install the test dependency in `tests/browser-requirements.txt` and Playwright Chromium, then run `python3 tests/browser_smoke.py`. GitHub Actions publishes the built site from main. To extend the register, add a sourced case with its own reviewed date to the JSON file, review the date labels, update the edition date and run the same checks.
 
 ## Ready-to-use examples
 
