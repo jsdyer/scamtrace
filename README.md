@@ -1,6 +1,6 @@
 # ScamTrace
 
-[Open the explorer](https://coolcode.ca/scamtrace/) to search a reviewed Canadian case register by organization, domain, sector and recorded outcome. Each entry distinguishes a venue warning, a report of a particular suspension, or a program's aggregate statistics. The user can follow the evidence back to the original public source.
+[Open the explorer](https://coolcode.ca/scamtrace/) to search a reviewed Canadian case register by organization, domain, sector and recorded outcome. Each entry distinguishes a venue warning, a report of a particular suspension, a program's aggregate statistics, or a separately attributed dated monitoring observation. The user can follow the evidence back to the original public source.
 
 <!-- coolcode:guide -->
 Try parking to compare Toronto and Vancouver, or search 2001 for an early Nova Scotia email warning. The RCMP’s Maple Disruption totals include several kinds of action. Open the dated notices to see what each source counted. Export your own observations before leaving the tab.
@@ -8,7 +8,7 @@ Try parking to compare Toronto and Vancouver, or search 2001 for an early Nova S
 
 ## Coverage and dates
 
-Each case carries its own review date. The edition date marks the latest register update. Search includes the public event text and dates. The initial edition covers attraction ticket impersonation, parking payment redirects, brand hijacking, CRA impersonation, investment website disruption and a CRTC enforcement case. The primary-source URLs, summaries, event date labels and the date this edition was reviewed are in [cases.json](web/data/cases.json). A date labelled “Notice reviewed” dates our observation of an undated public page. A publication date dates the statement, even where the actual action occurred earlier. Public outcomes reflect the cited sources at the time. This register is manually reviewed and does not test websites, attribute common operators or estimate national incidence.
+Each case carries its own review date. The edition date marks the latest register update. Search includes the public event text and dates. The initial edition covers attraction ticket impersonation, parking payment redirects, brand hijacking, CRA impersonation, investment website disruption and a CRTC enforcement case. The primary-source URLs, summaries, event date labels and the date this edition was reviewed are in [cases.json](web/data/cases.json). A date labelled “Notice reviewed” dates our observation of an undated public page. A publication date dates the statement, even where the actual action occurred earlier. Public outcomes reflect the cited sources at the time. This register is manually reviewed and does not test websites from the app, attribute common operators or estimate national incidence. The Capilano case includes a dated first-party monitoring summary from a separate low-impact collector; it explicitly distinguishes sampled reachability from a confirmed takedown or current fraud. The complete underlying database is not published. See [the monitoring summary](web/evidence/capilano-2026-12-08.md).
 
 ## Use a case file
 
@@ -22,5 +22,5 @@ Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, 
 
 ## Ready-to-use examples
 
-- [Capilano Suspension Bridge Ticket Warnings](https://coolcode.ca/scamtrace/capilano-ticket-warnings.html). Read the park’s published ticket warning and follow the cited source before buying tickets. The timeline distinguishes the date a notice was reviewed from the date of any reported event.
+- [Capilano Suspension Bridge Ticket Warnings](https://coolcode.ca/scamtrace/capilano-ticket-warnings.html). Read the park’s published ticket warning and follow the cited source before buying tickets. The timeline separates the park’s warning from the December 8 monitoring and DNS observations, including 3,746 failed samples and 22 succeeding HTTP 200 samples. Reachability is not proof of a functioning checkout or a confirmed takedown.
 - [Toronto Green P Parking Payment Warnings](https://coolcode.ca/scamtrace/green-p-payment-warnings.html). Follow the reviewed public records about imitation parking payment pages. Each entry identifies its publisher and the reported action. The register preserves the limits of the evidence about individual sites.

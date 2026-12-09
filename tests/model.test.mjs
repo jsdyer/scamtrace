@@ -38,3 +38,16 @@ test("filters by topic, event year and details, with individual review dates", (
     assert.ok(item.reviewed <= data.reviewed && item.events.at(-1).date <= item.reviewed);
   }
 });
+
+test("Capilano warning and monitoring remain separate and links are safe", () => {
+  const item = data.cases.find(c => c.id === "capilano");
+  assert.equal(item.outcome, "Warning issued");
+  assert.equal(item.reviewed, "2026-12-08");
+  assert.equal(item.events.filter(e => e.publisher === "Capilano Suspension Bridge Park").length, 2);
+  const monitor = item.events.filter(e => e.publisher.startsWith("CoolCode"));
+  assert.equal(monitor.length, 3);
+  assert.ok(monitor.every(e => e.source.includes("/web/evidence/")));
+  assert.match(item.summary, /3,746 consecutive unsuccessful checks/);
+  assert.match(item.gap, /No confirmed takedown/);
+  assert.ok(filterCases(data.cases, "3,746")[0].id === "capilano");
+});

@@ -65,6 +65,17 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immediately usable"):
             metadata(self.root)
 
+    def test_capilano_static_page_and_observation_source(self):
+        build(self.root)
+        page = (self.root / "dist/capilano-ticket-warnings.html").read_text()
+        self.assertIn("3,746", page)
+        self.assertIn("capbridge.com/tickets-and-hours/", page)
+        self.assertIn("https://coolcode.ca/scamtrace/capilano-ticket-warnings.html", page)
+        self.assertNotIn('href="https://capilanobridge.com', page)
+        evidence = (self.root / "dist/evidence/capilano-2026-12-08.md").read_text()
+        self.assertIn("The complete SQLite database has not been included", evidence)
+        self.assertIn("2026-12-08 16:15:02", evidence)
+
     def test_failed_build_keeps_existing_output(self):
         build(self.root)
         existing = (self.root / "dist/index.html").read_bytes()

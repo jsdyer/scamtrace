@@ -36,6 +36,9 @@ def main():
                 assert page.locator("#count").inner_text() == f"{count} of {count}"
                 assert "capilanobridge[.]com" in page.locator(".domains").inner_text()
                 assert page.locator('a[href*="capilanobridge.com"]').count() == 0
+                assert "3,746" in page.locator(".summary").inner_text()
+                assert "No confirmed takedown" in page.locator(".gap").inner_text()
+                assert page.locator(".timeline li").count() == 5
                 page.get_by_label("Search cases").fill("rotor")
                 assert "Rotor" in page.locator("#case-title").inner_text()
                 page.get_by_label("Recorded outcome").select_option("Warning issued")
