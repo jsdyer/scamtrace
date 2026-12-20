@@ -35,15 +35,29 @@ def main():
                 count = len(json.loads((ROOT / "web/data/cases.json").read_text())["cases"])
                 assert page.locator("#count").inner_text() == f"{count} of {count}"
                 assert "capilanobridge[.]com" in page.locator(".domains").inner_text()
-                assert page.locator('a[href*="capilanobridge.com"]').count() == 0
+                # The Google report names the site in its query. Never link to either reported host.
+                assert page.evaluate("""Array.from(document.links).every(link =>
+                    !["capilanobridge.com", "capbridge.ltd"].some(d =>
+                        link.hostname === d || link.hostname.endsWith("." + d)))""")
+                assert page.locator(".case-head .status-label").inner_text() == "Safe Browsing flag confirmed"
+                assert page.get_by_role("link", name="Google status").get_attribute("href") == (
+                    "https://transparencyreport.google.com/safe-browsing/search?url=capilanobridge.com&hl=en")
+                assert "Netcraft" in page.locator(".summary").inner_text()
                 assert "3,746" in page.locator(".summary").inner_text()
                 assert "No confirmed takedown" in page.locator(".gap").inner_text()
-                assert page.locator(".timeline li").count() == 5
+                assert page.locator(".timeline li").count() == 7
                 assert page.locator("#total").inner_text() == str(count)
                 assert sum(map(int, page.locator("#legend b").all_text_contents())) == count
-                assert page.locator(".strip button").count() == 3
-                page.locator(".strip button").last.click()
+                assert page.locator(".strip button").count() == 5
+                page.locator(".strip button").nth(2).click()
                 assert page.evaluate("document.activeElement.id") == "event-2"
+                page.locator(".strip button").last.click()
+                assert page.evaluate("document.activeElement.id") == "event-6"
+                flag = page.locator('#legend button[data-value="Safe Browsing flag confirmed"]')
+                flag.click()
+                assert page.locator("#outcome").input_value() == "Safe Browsing flag confirmed"
+                assert "Capilano" in page.locator("#case-title").inner_text()
+                assert page.locator("#case-list button").count() == int(flag.locator("b").inner_text())
                 action = page.locator('#legend button[data-value="Site action confirmed"]')
                 action.click()
                 assert action.get_attribute("aria-pressed") == "true"

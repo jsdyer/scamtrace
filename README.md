@@ -1,9 +1,9 @@
 # ScamTrace
 
-[Open the explorer](https://coolcode.ca/scamtrace/) to search a reviewed Canadian case register by organization, domain, sector and recorded outcome. Each entry distinguishes a venue warning, a report of a particular suspension, a program's aggregate statistics, or a separately attributed dated monitoring observation. The user can follow the evidence back to the original public source.
+[Open the explorer](https://coolcode.ca/scamtrace/) to search a reviewed Canadian case register by organization, domain, sector and recorded outcome. The register distinguishes warnings, referrals, browser flags, action against a site and aggregate results. Dated entries link to public sources or explicitly labelled summaries of private correspondence.
 
 <!-- coolcode:guide -->
-Open Toronto Green P and select Compare cases to see Vancouver’s parking warning alongside it. Check whether each city documents a referral or just explains where reports go. Select 2001 under Event year for an early Nova Scotia email warning. Export your own observations before leaving the tab.
+Open Capilano to see why a browser warning can appear even when a server responds. Select Compare cases in Toronto Green P to see Vancouver’s parking warning alongside it. Check whether each city documents a referral or just explains where reports go. Select 2001 under Event year for an early Nova Scotia email warning. Export your own observations before leaving the tab.
 <!-- /coolcode:guide -->
 
 ## Coverage and dates
@@ -28,5 +28,5 @@ The [directory image](web/scamtrace-preview.webp) is a 1600 × 900 WebP capture 
 
 ## Ready-to-use examples
 
-- [Capilano Suspension Bridge Ticket Warnings](https://coolcode.ca/scamtrace/capilano-ticket-warnings.html). Read the park’s published ticket warning and follow the cited source before buying tickets. The timeline separates the park’s warning from the December 8 monitoring and DNS observations, including 3,746 failed samples and 22 succeeding HTTP 200 samples. Reachability is not proof of a functioning checkout or a confirmed takedown.
+- [Capilano Suspension Bridge Ticket Warnings](https://coolcode.ca/scamtrace/capilano-ticket-warnings.html). The park’s warning covers two domains. For capilanobridge[.]com, the timeline separates the December 8 monitoring results, [Netcraft’s December 10 block confirmation](web/evidence/capilano-netcraft-2026-12-10.md) and the December 20 Google Safe Browsing check. Google showed December 11 as the last update. Neither protection establishes a takedown.
 - [Toronto Green P Parking Payment Warnings](https://coolcode.ca/scamtrace/green-p-payment-warnings.html). Follow the reviewed public records about imitation parking payment pages. Each entry identifies its publisher and the reported action. The register preserves the limits of the evidence about individual sites.

@@ -41,8 +41,8 @@ test("filters by topic, event year and details, with individual review dates", (
 
 test("Capilano warning and monitoring remain separate and links are safe", () => {
   const item = data.cases.find(c => c.id === "capilano");
-  assert.equal(item.outcome, "Warning issued");
-  assert.equal(item.reviewed, "2026-12-08");
+  assert.equal(item.outcome, "Safe Browsing flag confirmed");
+  assert.equal(item.reviewed, "2026-12-20");
   assert.equal(item.events.filter(e => e.publisher === "Capilano Suspension Bridge Park").length, 2);
   const monitor = item.events.filter(e => e.publisher.startsWith("CoolCode"));
   assert.equal(monitor.length, 3);
@@ -50,6 +50,22 @@ test("Capilano warning and monitoring remain separate and links are safe", () =>
   assert.match(item.summary, /3,746 consecutive unsuccessful checks/);
   assert.match(item.gap, /No confirmed takedown/);
   assert.ok(filterCases(data.cases, "3,746")[0].id === "capilano");
+});
+
+test("Capilano separates provider action, Safe Browsing review and site disruption", () => {
+  const item = data.cases.find(c => c.id === "capilano");
+  const confirmation = item.events.find(e => e.publisher.startsWith("Netcraft"));
+  const status = item.events.find(e => e.publisher.startsWith("Google"));
+  assert.equal(confirmation.date, "2026-12-10");
+  assert.match(confirmation.publisher, /summary of private correspondence/);
+  assert.ok(confirmation.source.endsWith("/web/evidence/capilano-netcraft-2026-12-10.md"));
+  assert.equal(status.date, "2026-12-20");
+  assert.match(status.detail, /December 11, 2026/);
+  const report = new URL(status.source);
+  assert.equal(report.origin + report.pathname, "https://transparencyreport.google.com/safe-browsing/search");
+  assert.equal(report.searchParams.get("url"), "capilanobridge.com");
+  assert.deepEqual(filterCases(data.cases, "Netcraft", "Safe Browsing flag confirmed"), [item]);
+  assert.deepEqual(filterCases(data.cases, "capilanobridge.com", "Site action confirmed"), []);
 });
 
 test("the outcome chart counts each file once, independent of timeline length", () => {

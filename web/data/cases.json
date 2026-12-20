@@ -2,13 +2,13 @@
   "reviewed": "2026-12-20",
   "cases": [
     {
-      "reviewed": "2026-12-08",
+      "reviewed": "2026-12-20",
       "id": "capilano",
       "title": "Capilano Suspension Bridge Park",
       "place": "North Vancouver, BC",
       "sector": "Attraction tickets",
-      "outcome": "Warning issued",
-      "summary": "The park refuses tickets from two unauthorized sellers. On Dec 8, 2026, capilanobridge[.]com responded to CoolCode’s monitor after 3,746 consecutive unsuccessful checks. The response alone cannot show whether sales resumed.",
+      "outcome": "Safe Browsing flag confirmed",
+      "summary": "Netcraft confirmed a block on capilanobridge[.]com. Google Safe Browsing also flagged it as unsafe. The site had responded on Dec 8 after 3,746 consecutive unsuccessful checks. The park rejects tickets from both listed sites.",
       "domains": [
         "capilanobridge.com",
         "capbridge.ltd"
@@ -53,9 +53,25 @@
           "detail": "The park continues to warn against impersonation and states that it will not accept tickets purchased through either named domain. Use the official capbridge.com website or an authorized partner. This warning is independent of CoolCode’s monitoring observations.",
           "publisher": "Capilano Suspension Bridge Park",
           "source": "https://www.capbridge.com/tickets-and-hours/"
+        },
+        {
+          "date": "2026-12-10",
+          "dateKind": "Confirmation received · UTC",
+          "title": "Netcraft confirms a block",
+          "detail": "After a follow-up with additional evidence, Netcraft confirmed that it had blocked capilanobridge[.]com in its systems. This date records the reply. The exact start time and duration of the block are unknown.",
+          "publisher": "Netcraft Support · summary of private correspondence",
+          "source": "https://github.com/jsdyer/scamtrace/blob/main/web/evidence/capilano-netcraft-2026-12-10.md"
+        },
+        {
+          "date": "2026-12-20",
+          "dateKind": "Safe Browsing status checked",
+          "title": "Google Safe Browsing lists the domain as unsafe",
+          "detail": "Google’s Transparency Report identified pages on capilanobridge[.]com that could trick visitors into sharing personal information or downloading software. Chrome can display a “Dangerous site” warning before a visit. Google showed December 11, 2026 as its last update. The first warning date is unknown. The live result may change.",
+          "publisher": "Google Transparency Report · Safe Browsing",
+          "source": "https://transparencyreport.google.com/safe-browsing/search?url=capilanobridge.com&hl=en"
         }
       ],
-      "gap": "No confirmed takedown, suspension, cause of the failed checks, current checkout behaviour, victim count or actual losses are established. CoolCode’s monitoring uses one IPv4 vantage point and ordinary HTTPS requests without JavaScript or form submissions; HTTP 200 establishes a response, not legitimate content or active fraud. The underlying SQLite records were not included in this published summary. The park’s warning remains the source for the consumer advice. The second named domain is not covered by these monitoring figures."
+      "gap": "No confirmed takedown or registrar suspension appears in these sources. A browser can warn visitors while a server still responds. Netcraft confirmed its own block. The records do not show what prompted Google’s decision. Both findings concern only capilanobridge[.]com. The monitoring figures come from one location and cannot establish whether sales resumed or anyone lost money."
     },
     {
       "reviewed": "2026-11-22",

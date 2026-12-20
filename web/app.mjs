@@ -205,10 +205,20 @@ function renderCase(item) {
   const line=element("div",undefined,"line-head");
   line.append(element("h3","Evidence timeline"),element("span",counted(item.events.length,"entry","entries")+"  ·  "+counted(sourceCount(item),"source")));
   const source=item.events.find(e=>!e.publisher.startsWith("CoolCode")) || item.events[0];
-  const sourceLink=link("View source",source.source);sourceLink.className="view-source";
+  const status=item.events.find(e=>e.source.startsWith("https://transparencyreport.google.com/safe-browsing/"));
+  const sourceLink=link(status && source!==status ? "Original notice" : "View source",source.source);
+  sourceLink.className="view-source";
   sourceLink.title=source.publisher;
+  const links=element("div",undefined,"source-links");
+  links.append(sourceLink);
+  if(status && source!==status){
+    const report=link("Google status",status.source);
+    report.className="view-source";
+    report.title=status.publisher;
+    links.append(report);
+  }
   const sourceRow=element("div",undefined,"sources-row");
-  sourceRow.append(domains,sourceLink);
+  sourceRow.append(domains,links);
   dossier.replaceChildren(topic, headingRow, intro, sourceRow, line, dateStrip(item),
     timeline, gap, more, notebook(item), actions);
 }

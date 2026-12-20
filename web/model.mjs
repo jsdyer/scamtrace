@@ -34,7 +34,8 @@ export function buildExport(item, reviewed, observations) {
 export const outcomes = [
   ["Warning issued", "Warning issued", "A publisher warned the public. The cited evidence does not establish a site suspension or removal.", "warning"],
   ["Referral process documented", "Referral process", "A source describes where reports go. Check the dated entries to see whether the source confirms an individual referral.", "referral"],
-  ["Site action confirmed", "Site action confirmed", "A source reports action against a particular site or service. Its current status may have changed.", "action"],
+  ["Safe Browsing flag confirmed", "Safe Browsing flag", "Google listed a site as unsafe on the date checked. A browser can warn visitors while the website remains online.", "protection"],
+  ["Site action confirmed", "Site action confirmed", "A source reports a suspension, shutdown or other disruption to the site itself. Its current status may have changed.", "action"],
   ["Aggregate removals reported", "Aggregate removals", "A program reported totals. The figures do not establish the outcome of any individual report.", "aggregate"]
 ];
 
