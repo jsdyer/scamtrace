@@ -17,11 +17,50 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_shared_notice(page):
+    """Exercise the shared panel's placement and non-shrinking box without a network dependency."""
+    for width in (1396, 768, 390, 320):
+        page.set_viewport_size({"width": width, "height": 840})
+        bounds = page.evaluate("""() => {
+            const h1 = document.querySelector("h1");
+            const title = h1.getBoundingClientRect();
+            // At narrow widths the icon is taller than the single line of text.
+            const text = document.createRange();
+            text.selectNodeContents(h1);
+            const chart = document.querySelector(".overview").getBoundingClientRect();
+            const notice = document.querySelector("cc-notice").getBoundingClientRect();
+            return {
+                singleLine: new Set(Array.from(text.getClientRects(), rect => rect.top)).size === 1,
+                separate: notice.top >= Math.max(title.bottom, chart.bottom),
+                contained: notice.left >= 0 && notice.right <= innerWidth &&
+                    document.documentElement.scrollWidth <= innerWidth
+            };
+        }""")
+        assert all(bounds.values()), (width, bounds)
+    page.set_viewport_size({"width": 1280, "height": 1000})
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
         shutil.copytree(ROOT / "dist", Path(temporary) / "scamtrace")
+        # The production script runs only on coolcode.ca. Reproduce its insertion
+        # point and sizing so a successful local render still tests this interaction.
+        assets = Path(temporary) / "assets"
+        assets.mkdir()
+        (assets / "tool-metrics.js").write_text("""
+            const heading = document.querySelector("h1");
+            const intro = heading.nextElementSibling;
+            const anchor = document.querySelector("[data-coolcode-commitments]") ||
+                (intro?.tagName === "P" ? intro : heading);
+            const panel = document.createElement("cc-notice");
+            panel.textContent = "Explore Capilano Suspension Bridge Ticket Scam Warnings · Next example";
+            Object.assign(panel.style, {
+                display: "block", flex: "none", width: "570px", maxWidth: "100%", padding: "10px"
+            });
+            anchor.after(panel);
+        """, encoding="utf-8")
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
@@ -32,6 +71,7 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/scamtrace/")
                 page.get_by_role("heading", name="Capilano Suspension Bridge Park").wait_for()
+                check_shared_notice(page)
                 count = len(json.loads((ROOT / "web/data/cases.json").read_text())["cases"])
                 assert page.locator("#count").inner_text() == f"{count} of {count}"
                 assert "capilanobridge[.]com" in page.locator(".domains").inner_text()
