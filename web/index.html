@@ -4,35 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <meta name="theme-color" content="#21362f">
-  <title>Canadian Scam Warnings and Takedown Records · CoolCode</title>
+  <meta name="theme-color" content="#271830">
+  <title>ScamTrace · Canadian Scam Warnings and Takedown Records · CoolCode</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#register">Skip to case register</a>
-<header><div class="frame bar"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source on GitHub ↗</a></div></header>
+<header>
+ <div class="frame bar">
+  <a class="home" href="https://coolcode.ca/"><span aria-hidden="true">←</span> CoolCode.ca</a>
+  <nav aria-label="Resources"><a href="#about">How to read this</a><a href="{{SOURCE_URL}}">GitHub</a><a href="https://competition-bureau.canada.ca/en/fraud-and-scams/tips-and-advice/how-report-fraud-and-scams-canada">Report fraud</a></nav>
+ </div>
+ <div class="frame masthead">
+  <div class="intro"><div class="brand"><h1>{{TITLE}}</h1></div>
+    <p class="lead">Canadian scam warnings and takedown records</p>
+    <p class="guide">Follow the original notices. See what was reported, what happened next and what remains unknown.</p>
+    <div class="facts"><span id="entries"></span><span id="topics"></span><span>Updated <time id="reviewed">…</time></span></div>
+  </div>
+  <section class="overview" aria-labelledby="chart-title">
+    <div id="ring" class="ring"><svg viewBox="0 0 140 140" aria-hidden="true" id="arcs"></svg>
+      <button type="button" id="all" title="Clear all filters" aria-label="Show all cases"><strong id="total">–</strong><span>Cases</span></button>
+    </div>
+    <div class="breakdown"><h2 id="chart-title">Filter by outcome</h2><div id="legend"></div></div>
+  </section>
+ </div>
+</header>
 <main class="frame">
-  <div class="masthead">
-    <div><p class="tool-name">{{TITLE}}</p><h1>Canadian Scam Warnings and Takedown Records</h1><!-- case-context --><p>Was there a public warning? Did anyone confirm a takedown? Search by place, organization or year and read the original notice.</p>
-      <nav class="task-entries" aria-label="Example cases"><a href="#case=halifax-water">Halifax Water</a><a href="#case=vancouver-parking">Vancouver parking</a><a href="#case=maple-disruption">RCMP actions</a><a href="#case=ns-email">A scam from 2001</a></nav>
-      <p class="help">Missing from this collection? A search here cannot tell you whether a message is genuine. <a href="https://competition-bureau.canada.ca/en/fraud-and-scams/tips-and-advice/how-report-fraud-and-scams-canada">How to report fraud in Canada ↗</a></p></div>
-    <dl class="edition"><dt>Latest additions</dt><dd id="reviewed">Loading…</dd></dl>
+  <div id="context"><!-- case-context --></div>
+  <div class="browse">
+    <nav class="task-entries" aria-label="Example cases"><strong>Explore</strong><a href="#case=green-p">Toronto Green P</a><a href="#case=vancouver-parking">Vancouver parking</a><a href="#case=halifax-water">Halifax Water</a><a href="#case=maple-disruption">RCMP actions</a><a href="#case=ns-email">A scam from 2001</a></nav>
+    <button type="button" id="compare" class="primary" disabled><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="2" y="3" width="6" height="14" rx="1"/><rect x="12" y="3" width="6" height="14" rx="1"/></svg>Compare cases</button>
   </div>
   <div class="layout" id="register">
     <aside class="register" aria-labelledby="index-title">
       <div class="register-heading"><h2 id="index-title">Case register</h2><span id="count" role="status"></span></div>
-      <label for="search">Search cases</label><input id="search" type="search" placeholder="Try parking, ICBC or 2001" maxlength="160">
-      <label for="sector">Topic</label><select id="sector"><option value="">All topics</option></select>
-      <label for="outcome">Recorded outcome</label><select id="outcome"><option value="">All outcomes</option></select>
-      <button type="button" id="reset" hidden>Clear filters</button>
+      <div class="filters">
+        <label class="searchbox"><span class="sr">Search cases</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5.5 5.5"/></svg><input id="search" type="search" placeholder="Search by name, place or domain" maxlength="160"></label>
+        <div class="pair"><label>Topic<select id="sector"><option value="">All topics</option></select></label>
+        <label>Event year<select id="year"><option value="">All years</option></select></label></div>
+        <label>Recorded outcome<select id="outcome"><option value="">All outcomes</option></select></label>
+        <button type="button" id="reset" hidden>Clear filters</button>
+      </div>
       <nav id="case-list" aria-label="Case files"></nav>
+      <p class="help">This is a selected collection. An empty search cannot tell you whether a message is genuine.</p>
     </aside>
     <article id="dossier" aria-labelledby="case-title" aria-busy="true"><p role="status">Loading the public register…</p></article>
   </div>
-  <noscript><p>This interactive register needs JavaScript. <a href="./data/cases.json">Read the complete sourced case file in JSON.</a></p></noscript>
+  <section id="about"><h2>How to read the register</h2><p>Every case has one outcome based on the strongest evidence cited for that case. The chart counts case files across the full collection. It cannot estimate fraud rates or the number of victims in Canada.</p>
+   <div id="definitions"></div>
+   <p>Dates can refer to an incident, publication or review. The timeline preserves the precision of each record. Repeated observations can point to the same source. The gaps between dates do not measure response time.</p>
+   <p>This register is manually reviewed. Search terms and notes stay in this tab. Public links contain case IDs only. Notes disappear when you reload. Export them before leaving.</p>
+  </section>
+  <noscript><p>The interactive register uses JavaScript. <a href="./data/cases.json">Read the case files in JSON.</a></p></noscript>
 </main>
-<footer><div class="frame"><nav aria-label="Case guides"><a href="./capilano-ticket-warnings.html">Capilano ticket warnings</a><a href="./green-p-payment-warnings.html">Toronto Green P warnings</a></nav><strong>Related research</strong><nav aria-label="Related research"><a href="https://coolcode.ca/registrarwatch/">RegistrarWatch</a><a href="https://coolcode.ca/abusepulse/">AbusePulse</a><a href="https://coolcode.ca/phishintel/">PhishIntel</a><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav>{{ISSUE_LINK}}</div></footer>
-</body>
-</html>
+<dialog id="comparison" aria-labelledby="compare-title">
+  <div class="comparebar"><h2 id="compare-title">Compare cases</h2><button id="close" aria-label="Close comparison">Close ×</button></div>
+  <p>Compare the dated evidence in two files. Their inclusion here does not establish a connection between the people or organizations involved.</p>
+  <div class="choices"><label>Case A<select id="left"></select></label><label>Case B<select id="right"></select></label></div>
+  <div id="compared"></div>
+  <div class="actions"><button type="button" class="primary" id="copy-pair">Copy comparison link</button><button id="print">Print / PDF</button><span id="copy-status" role="status"></span></div>
+  <input id="manual-copy" type="text" readonly aria-label="Comparison link" hidden>
+</dialog>
+<footer><div class="frame"><nav aria-label="Case guides"><strong>Case guides</strong><a href="./capilano-ticket-warnings.html">Capilano ticket warnings</a><a href="./green-p-payment-warnings.html">Toronto Green P warnings</a></nav><nav aria-label="Related research"><strong>Related research</strong><a href="https://coolcode.ca/registrarwatch/">RegistrarWatch</a><a href="https://coolcode.ca/abusepulse/">AbusePulse</a><a href="https://coolcode.ca/phishintel/">PhishIntel</a><a href="https://coolcode.ca/fraudpulse/">FraudPulse</a><a href="https://coolcode.ca/atip/">ATIP explorer</a></nav>{{ISSUE_LINK}}</div></footer>
+</body></html>

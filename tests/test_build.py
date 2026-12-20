@@ -76,6 +76,16 @@ class BuildTests(unittest.TestCase):
         self.assertIn("The complete SQLite database has not been included", evidence)
         self.assertIn("2026-12-08 16:15:02", evidence)
 
+    def test_directory_image_is_published_and_linked_on_the_main_page(self):
+        build(self.root)
+        out = self.root / "dist"
+        image = (out / "scamtrace-preview.webp").read_bytes()
+        self.assertEqual(image[:4], b"RIFF")
+        self.assertEqual(image[8:12], b"WEBP")
+        tag = 'property="og:image" content="https://coolcode.ca/scamtrace/scamtrace-preview.webp"'
+        self.assertIn(tag, (out / "index.html").read_text())
+        self.assertNotIn(tag, (out / "green-p-payment-warnings.html").read_text())
+
     def test_failed_build_keeps_existing_output(self):
         build(self.root)
         existing = (self.root / "dist/index.html").read_bytes()

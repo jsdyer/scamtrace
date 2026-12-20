@@ -30,6 +30,15 @@ def add_search_metadata(page, tool, *, category="UtilitiesApplication", datasets
             f'<meta property="og:title" content="{escape(unescape(title.group(1)), quote=True)}">',
             f'<meta property="og:description" content="{escape(tool["description"], quote=True)}">',
             '<meta property="og:type" content="website">']
+    if canonical and slug == "scamtrace" and tool["url"] == "/scamtrace/":
+        tags.extend([
+            '<meta property="og:image" content="https://coolcode.ca/scamtrace/scamtrace-preview.webp">',
+            '<meta property="og:image:type" content="image/webp">',
+            '<meta property="og:image:width" content="1600">',
+            '<meta property="og:image:height" content="900">',
+            '<meta property="og:image:alt" content="ScamTrace outcome chart, case register and Capilano ticket warning timeline">',
+            '<meta name="twitter:card" content="summary_large_image">',
+        ])
     if canonical:
         tags.append(f'<meta property="og:url" content="{escape(canonical, quote=True)}">')
         if not re.search(r'<link\b[^>]*\brel=[\"\x27]canonical[\"\x27]', page, re.I):

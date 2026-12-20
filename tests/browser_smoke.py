@@ -39,6 +39,21 @@ def main():
                 assert "3,746" in page.locator(".summary").inner_text()
                 assert "No confirmed takedown" in page.locator(".gap").inner_text()
                 assert page.locator(".timeline li").count() == 5
+                assert page.locator("#total").inner_text() == str(count)
+                assert sum(map(int, page.locator("#legend b").all_text_contents())) == count
+                assert page.locator(".strip button").count() == 3
+                page.locator(".strip button").last.click()
+                assert page.evaluate("document.activeElement.id") == "event-2"
+                action = page.locator('#legend button[data-value="Site action confirmed"]')
+                action.click()
+                assert action.get_attribute("aria-pressed") == "true"
+                assert page.locator("#outcome").input_value() == "Site action confirmed"
+                assert page.locator("#case-list button").count() == int(action.locator("b").inner_text())
+                page.locator("#all").click()
+                page.locator("#year").select_option("2001")
+                assert "Nova Scotia" in page.locator("#case-title").inner_text()
+                page.locator("#reset").click()
+                assert page.locator("#case-list button").count() == count
                 page.get_by_label("Search cases").fill("rotor")
                 assert "Rotor" in page.locator("#case-title").inner_text()
                 page.get_by_label("Recorded outcome").select_option("Warning issued")
@@ -84,8 +99,32 @@ def main():
                 page.locator("#search").fill("2001")
                 assert "Nova Scotia" in page.locator("#case-title").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                base = f"http://127.0.0.1:{server.server_port}/scamtrace/"
+                page.goto(base + "#case=green-p")
+                page.locator("#compare").click()
+                assert page.locator("#left").input_value() == "green-p"
+                assert page.locator("#right").input_value() == "vancouver-parking"
+                assert page.locator('#right option[value="green-p"]').evaluate("option => option.disabled && option.matches(':disabled')")
+                assert page.locator("#comparison").evaluate("el => el.clientWidth >= el.scrollWidth")
+                page.locator("#right").select_option("nl-mcp")
+                assert "Newfoundland" in page.locator("#compared").inner_text()
+                page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined, configurable: true})")
+                page.locator("#copy-pair").click()
+                pair = page.locator("#manual-copy").input_value()
+                assert pair == base + "#case=green-p&compare=nl-mcp"
+                page.keyboard.press("Escape")
+                page.locator("#comparison").wait_for(state="hidden")
+                page.goto(pair)
+                page.locator("#comparison").wait_for()
+                assert page.locator("#right").input_value() == "nl-mcp"
+                assert page.locator(".pair-source").count() == 3
+                page.screenshot(path=str(screenshots / "comparison.png"))
+                page.locator("#close").click()
+                page.wait_for_function("location.hash === '#case=green-p'")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                assert not errors, errors
                 browser.close()
-            print("Browser checks passed: dossiers, filters, notes, export, permalinks and mobile layout")
+            print("Browser checks passed: dossiers, chart, timeline, filters, notes, export, comparisons, permalinks and mobile layout")
         finally:
             server.shutdown()
 

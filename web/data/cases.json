@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-20",
   "cases": [
     {
       "reviewed": "2026-12-08",
@@ -8,7 +8,7 @@
       "place": "North Vancouver, BC",
       "sector": "Attraction tickets",
       "outcome": "Warning issued",
-      "summary": "The park publicly warns against two unauthorized ticket domains and says tickets from them are not accepted. CoolCode’s separate 15-minute monitor observed renewed HTTPS reachability for capilanobridge[.]com on December 8, 2026, after 3,746 consecutive unsuccessful checks. This is a dated observation, not a finding that ticket sales or phishing resumed. Buy through the official park website or an authorized partner.",
+      "summary": "The park refuses tickets from two unauthorized sellers. On Dec 8, 2026, capilanobridge[.]com responded to CoolCode’s monitor after 3,746 consecutive unsuccessful checks. The response alone cannot show whether sales resumed.",
       "domains": [
         "capilanobridge.com",
         "capbridge.ltd"
@@ -434,6 +434,98 @@
         }
       ],
       "gap": "One case can involve several actions. The totals cannot tell us how many distinct websites closed, how many victims recovered money or how quickly a report led to removal."
+    },
+    {
+      "reviewed": "2026-12-20",
+      "id": "nl-mcp",
+      "title": "Newfoundland and Labrador MCP calls and texts",
+      "place": "Newfoundland and Labrador",
+      "sector": "Health services",
+      "outcome": "Referral process documented",
+      "summary": "Two provincial advisories describe different uses of the Medical Care Plan name. A caller asked for personal details in 2020. A text offered a vaccination payment in 2022.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2020-03-03",
+          "dateKind": "Warning published",
+          "title": "Province reports calls to the RCMP",
+          "detail": "Callers claiming to represent MCP asked people to confirm personal information. The department said it had reported the matter to the RCMP in Grand Falls-Windsor.",
+          "publisher": "Newfoundland and Labrador Department of Health and Community Services",
+          "source": "https://www.gov.nl.ca/releases/2020/health/0303n04/"
+        },
+        {
+          "date": "2022-03-21",
+          "dateKind": "Warning published",
+          "title": "Text promises a $15 payment",
+          "detail": "The department warned about a text offering $15 to people vaccinated against COVID-19. It said MCP offered no such payment.",
+          "publisher": "Newfoundland and Labrador Department of Health and Community Services",
+          "source": "https://www.gov.nl.ca/releases/2022/health/0321n02/"
+        }
+      ],
+      "gap": "The department reported the 2020 calls to police. Neither advisory reports an enforcement outcome or links the two incidents to the same people."
+    },
+    {
+      "reviewed": "2026-12-20",
+      "id": "calgary-tickets",
+      "title": "Calgary parking and photo radar texts",
+      "place": "Calgary, AB",
+      "sector": "Driving fines",
+      "outcome": "Warning issued",
+      "summary": "Calgary police received more than 25 reports of texts demanding payment for overdue tickets. The release counts reports and gives no total for financial losses.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2025-07-21",
+          "dateKind": "Warning published",
+          "title": "Police explain how ticket notices were delivered",
+          "detail": "Police said the city and province used mail for these ticket notices and overdue reminders. The texts instead directed recipients to a payment link.",
+          "publisher": "Calgary Police Service",
+          "source": "https://newsroom.calgary.ca/police-warn-of-text-message-scams-regarding-unpaid-tickets/"
+        }
+      ],
+      "gap": "The release gives no number of distinct payment sites and no record of a site being taken down."
+    },
+    {
+      "reviewed": "2026-12-20",
+      "id": "saskpower-refunds",
+      "title": "SaskPower refund texts",
+      "place": "Saskatchewan",
+      "sector": "Utility bills",
+      "outcome": "Warning issued",
+      "summary": "SaskPower customers reported text messages promising a refund. The utility said the messages sought banking details.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2017-12-05",
+          "dateKind": "Warning published",
+          "title": "Customers flag a supposed refund",
+          "detail": "SaskPower said the links led away from its own website. The utility advised customers to check their account directly with customer service.",
+          "publisher": "SaskPower",
+          "source": "https://www.saskpower.com/about-us/media-information/news-releases/2018/03/saskpower-inviting-customers-to-beware-of-texting-fraud"
+        }
+      ],
+      "gap": "The release identifies no individual site or action against it. Its heading dates this warning to December 2017."
+    },
+    {
+      "reviewed": "2026-12-20",
+      "id": "nb-job-offers",
+      "title": "New Brunswick job offer warning",
+      "place": "New Brunswick",
+      "sector": "Employment",
+      "outcome": "Warning issued",
+      "summary": "The provincial financial regulator describes unsolicited job offers sent to people who posted résumés online. A supposed employer later asked recruits to forward money.",
+      "domains": [],
+      "events": [
+        {
+          "date": "2026-12-20",
+          "dateKind": "Notice reviewed",
+          "title": "Commission describes a warning sign for job seekers",
+          "detail": "The commission highlighted job offers with little or no interview and requests to move money through a personal bank account. It advised checking the offer independently with the employer.",
+          "publisher": "Financial and Consumer Services Commission of New Brunswick",
+          "source": "https://fcnb.ca/en/news-alerts/fraud-alert-job-scams"
+        }
+      ],
+      "gap": "The public page has no visible publication date. The date here records our review. It documents a pattern without reporting an investigation into a specific employer."
     }
   ]
 }

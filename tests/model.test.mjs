@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filterCases, formatDate, buildExport } from "../web/model.mjs";
+import { filterCases, formatDate, buildExport, datedYears, sourceCount, groupedTimeline, outcomes, outcomeFor, firstPartner, pairIds } from "../web/model.mjs";
 const data = JSON.parse(readFileSync(new URL("../web/data/cases.json", import.meta.url), "utf8"));
 test("searches terms, defanged domains and accents, with a scope filter", () => {
   assert.equal(filterCases(data.cases, "north capilanobridge[.]com")[0].id, "capilano");
@@ -50,4 +50,40 @@ test("Capilano warning and monitoring remain separate and links are safe", () =>
   assert.match(item.summary, /3,746 consecutive unsuccessful checks/);
   assert.match(item.gap, /No confirmed takedown/);
   assert.ok(filterCases(data.cases, "3,746")[0].id === "capilano");
+});
+
+test("the outcome chart counts each file once, independent of timeline length", () => {
+  assert.equal(new Set(outcomes.map(row=>row[0])).size, outcomes.length);
+  const counts = outcomes.map(([value]) => filterCases(data.cases, "", value).length);
+  assert.equal(counts.reduce((n,count)=>n+count, 0), data.cases.length);
+  for (const item of data.cases) assert.equal(outcomeFor(item)[0],item.outcome);
+});
+
+test("year filters match source dates, retain full files and combine with other criteria", () => {
+  const years = datedYears(data.cases);
+  assert.deepEqual(years, [...new Set(years)].sort().reverse());
+  const [item] = filterCases(data.cases, "MCP", "Referral process documented", "Health services", "2020");
+  assert.equal(item.id, "nl-mcp");
+  assert.deepEqual(item.events.map(e=>e.date), ["2020-03-03","2022-03-21"]);
+  assert.deepEqual(filterCases(data.cases, "MCP", "", "", "2021"), []);
+  assert.equal(filterCases(data.cases, "MCP", "", "", "2022")[0], item);
+});
+
+test("date markers group repeated dates without inflating source counts", () => {
+  const example = {events: [
+    {date:"2026-02",source:"a"},{date:"2026-02-15",source:"b"},{date:"2026-02-15",source:"a"}
+  ]};
+  assert.deepEqual(groupedTimeline(example), [["2026-02",[0]],["2026-02-15",[1,2]]]);
+  assert.equal(sourceCount(example), 2);
+});
+
+test("case comparisons suggest another case on the topic and require two known IDs", () => {
+  const pair = pairIds(data.cases,"#case=green-p&compare=vancouver-parking");
+  assert.equal(pair[0].id,"green-p");
+  assert.equal(pair[1].id,"vancouver-parking");
+  assert.equal(firstPartner(pair,pair[0]), pair[1]);
+  assert.equal(firstPartner([pair[0]],pair[0]), undefined);
+  for(const hash of ["#case=green-p", "#case=green-p&compare=green-p", "#case=green-p&compare=missing", "#compare=green-p"]) {
+    assert.equal(pairIds(data.cases,hash), null);
+  }
 });
