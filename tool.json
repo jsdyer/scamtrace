@@ -1,7 +1,7 @@
 {
   "id": "scamtrace",
   "title": "ScamTrace",
-  "description": "Trace Canadian scam warnings and takedowns through dated public records, then add your own observations.",
+  "description": "Check a website or firm in an investment ad against selected Canadian warnings. Trace public scam notices and takedowns.",
   "category": "security",
   "tags": [
     "impersonation",
@@ -9,7 +9,12 @@
     "takedowns",
     "timeline",
     "Canada",
-    "public records"
+    "public records",
+    "investment ads",
+    "securities alerts",
+    "BCSC",
+    "CSA",
+    "screenshot"
   ],
   "icon": "scan-search",
   "url": "/scamtrace/",
@@ -18,6 +23,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Reviewed notices from Canadian venues, regulators and public bodies, with optional timeline entries kept in the current tab."
+    "detail": "Reviewed Canadian notices include BC Securities Commission and CSA member alerts. Screenshots, searches and notes stay on your device."
   }
 }

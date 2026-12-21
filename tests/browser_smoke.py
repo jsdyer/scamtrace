@@ -176,6 +176,22 @@ def main():
                 page.locator("#close").click()
                 page.wait_for_function("location.hash === '#case=green-p'")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                for width in (1280, 360):
+                    page.set_viewport_size({"width":width,"height":890})
+                    page.goto(base+"investment-ads/")
+                    page.locator('#edition:has-text("notices ·")').wait_for()
+                    page.locator('[data-example="0"]').first.click()
+                    assert page.locator('#results .hit').count()==2
+                    assert all(h.startswith(('https://www.bcsc.bc.ca/', 'https://www.securities-administrators.ca/')) for h in page.locator('#results a').evaluate_all('(a)=>a.map(x=>x.href)'))
+                    page.screenshot(path=str(screenshots / f"ads-{width}.png"))
+                    page.locator('[data-example="1"]').click()
+                    assert page.locator('#results .hit').count()==0
+                    page.locator('#ad').fill('example.org')
+                    page.locator('#check').click()
+                    assert 'No match' in page.locator('#results').inner_text()
+                    page.locator('#clear').click()
+                    assert page.locator('#ad').input_value()==''
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: dossiers, chart, timeline, filters, notes, export, comparisons, permalinks and mobile layout")

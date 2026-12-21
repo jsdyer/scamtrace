@@ -1,0 +1,100 @@
+{
+  "reviewed": "2026-12-21",
+  "records": [
+    {
+      "title": "GlobalxPro",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-12-15",
+      "hosts": [
+        "globalxpro.live"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/globalxpro"
+    },
+    {
+      "title": "Ositrustees (no relation to a UK based company with the same name)",
+      "also": [
+        "Ositrustees"
+      ],
+      "issuer": "BCSC",
+      "date": "2026-12-09",
+      "hosts": [
+        "osi-trust-ees.com",
+        "ositrustees.com",
+        "ositrustees.info"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/ositrustees-no-relation-to-a-uk-based-company-with-the-same-name"
+    },
+    {
+      "title": "Bitbanki Ltd.",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-12-03",
+      "hosts": [
+        "polartensor.io",
+        "velario.io"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/bitbanki-ltd"
+    },
+    {
+      "title": "PrimePrix Capital Inc.",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-11-27",
+      "hosts": [
+        "www.primeprix.com"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/primeprix-capital-inc"
+    },
+    {
+      "title": "Ellismis",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-11-27",
+      "hosts": [
+        "www.ellismis.com"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/ellismis"
+    },
+    {
+      "title": "Lexo Vault Future",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-11-26",
+      "hosts": [
+        "lexovaultfuture.com"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/lexo-vault-future"
+    },
+    {
+      "title": "Atlantic Pips",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-11-26",
+      "hosts": [
+        "www.atpips.com"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/atlantic-pips"
+    },
+    {
+      "title": "Orionstarfx",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-11-24",
+      "hosts": [
+        "www.orionstarfx.com"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/orionstarfx"
+    },
+    {
+      "title": "CoinXAU",
+      "also": [],
+      "issuer": "BCSC",
+      "date": "2026-11-24",
+      "hosts": [
+        "coinxau.online"
+      ],
+      "source": "https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list/2026/coinxau"
+    }
+  ]
+}

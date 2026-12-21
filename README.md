@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Open Capilano to see why a browser warning can appear even when a server responds. Select Compare cases in Toronto Green P to see Vancouver’s parking warning alongside it. Check whether each city documents a referral or just explains where reports go. Select 2001 under Event year for an early Nova Scotia email warning. Export your own observations before leaving the tab.
+Try the investment ad check with Ositrustees. Compare the exact host names reported by BC and Nova Scotia. An unlisted host may still be unsafe.
 <!-- /coolcode:guide -->
 
 ## Coverage and dates
@@ -30,3 +31,15 @@ The [directory image](web/scamtrace-preview.webp) is a 1600 × 900 WebP capture 
 
 - [Capilano Suspension Bridge Ticket Warnings](https://coolcode.ca/scamtrace/capilano-ticket-warnings.html). The park’s warning covers two domains. For capilanobridge[.]com, the timeline separates the December 8 monitoring results, [Netcraft’s December 10 block confirmation](web/evidence/capilano-netcraft-2026-12-10.md) and the December 20 Google Safe Browsing check. Google showed December 11 as the last update. Neither protection establishes a takedown.
 - [Toronto Green P Parking Payment Warnings](https://coolcode.ca/scamtrace/green-p-payment-warnings.html). Follow the reviewed public records about imitation parking payment pages. Each entry identifies its publisher and the reported action. The register preserves the limits of the evidence about individual sites.
+
+## [Check an investment ad](https://coolcode.ca/scamtrace/investment-ads/)
+
+This local comparison uses a dated selection of alerts. The 21 December 2026 review covers nine items in the BCSC rolling feed and the 24 most recent entries displayed on the CSA archive page. The same platform can appear in more than one provincial notice. Dates are the original issue dates. Where a notice carries more than one date, read the source for revisions.
+
+Only complete host labels, with case folded and the terminal DNS dot removed, count as exact. Prefix differences appear as related hosts. Names and aliases are matched as whole phrases. Regulator initials come from the pasted words and do not establish registration. No entered address is contacted, sent to a reporting service or put in a link. The page reads files from this site. Cropping and English-language recognition use a local Tesseract.js worker loaded on request. See [credits and reproduction](web/cc-lens/NOTICE.txt). Review output before use.
+
+### Expand or customize
+
+Run `python3 scripts/check_cautions.py --date YYYY-MM-DD > /tmp/cautions.json` with the actual review date. Compare with `web/investment-ads/bcsc.json`. Verify the title, jurisdiction, date, full host list and exclusions on each [BC notice](https://www.bcsc.bc.ca/enforcement/early-intervention/investment-caution-list). The script stops on an unfamiliar record layout. Keep the previous file on errors. Move the reviewed file into place only after checking corrections and removals. Older records are retained when the 30-day feed rolls over.
+
+For [CSA notices](https://www.securities-administrators.ca/investor-alerts/), update `web/investment-ads/csa.json` manually with the title, alternate names, issuer code, first date, explicitly listed hosts, official source URL and any necessary clarification. Leave missing hosts empty. Preserve warnings about unrelated firms. Set the review date only after checking all entries. Add new province codes to `ads.mjs`. Run the verification commands above, check examples and publish through the existing Pages workflow. This adds no scheduled collector.

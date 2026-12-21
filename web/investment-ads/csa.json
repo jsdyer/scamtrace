@@ -1,0 +1,267 @@
+{
+  "reviewed": "2026-12-21",
+  "records": [
+    {
+      "title": "Velario Exchange",
+      "also": [
+        "Bitbanki ltd"
+      ],
+      "issuer": "AMF",
+      "date": "2026-12-18",
+      "hosts": [
+        "bitbanki.com",
+        "velario.io"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/velario-exchange/"
+    },
+    {
+      "title": "CCA Markets",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-18",
+      "hosts": [
+        "ccamarkets.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/cca-markets/"
+    },
+    {
+      "title": "BSP Asset Management",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-18",
+      "hosts": [
+        "bspassetmanagement.net"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/bsp-asset-management-2/"
+    },
+    {
+      "title": "SouthQuantum Group",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-18",
+      "hosts": [
+        "area.southquantumedge.com",
+        "southquantumedge.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/southquantum-group/"
+    },
+    {
+      "title": "BrentMarkets",
+      "also": [
+        "Brent Markets"
+      ],
+      "issuer": "ASC",
+      "date": "2026-12-16",
+      "hosts": [
+        "brentmarkets.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/brentmarkets/"
+    },
+    {
+      "title": "Starwave FX Ltd.",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-15",
+      "hosts": [
+        "starwavefx.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/starwave-fx-ltd/"
+    },
+    {
+      "title": "Bluefield Group",
+      "also": [],
+      "issuer": "ASC",
+      "date": "2026-12-15",
+      "hosts": [
+        "bluefieldgroups.com",
+        "auto-bluefieldgroups.com",
+        "trade.auto-bluefieldgroups.com",
+        "bluefieldgroup.net",
+        "bluefieldgroups.org",
+        "bluefieldgroup.org"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/bluefield-group/"
+    },
+    {
+      "title": "Open Finance Tech",
+      "also": [
+        "Super Coin Bot"
+      ],
+      "issuer": "ASC",
+      "date": "2026-12-15",
+      "hosts": [
+        "openfinancestake.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/open-finance-tech/"
+    },
+    {
+      "title": "OneGrowthRise Management Ltd.",
+      "also": [],
+      "issuer": "FCNB",
+      "date": "2026-12-14",
+      "hosts": [
+        "onegrowthrise.io"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/onegrowthrise-management-ltd-onegrowthrise-io/"
+    },
+    {
+      "title": "Easy Financials",
+      "also": [],
+      "issuer": "FCNB",
+      "date": "2026-12-14",
+      "hosts": [
+        "fin-ease.org"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/easy-financials-fin-ease-org/",
+      "clarification": "FCNB specifically excludes the similarly named Easy Financial from this warning."
+    },
+    {
+      "title": "Prymex Horizon",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-11",
+      "hosts": [
+        "prymexhorizon.com",
+        "prymexxhorizon.com",
+        "prymex-trade.com",
+        "webtrader.prymex-trade.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/prymex-horizon-2/"
+    },
+    {
+      "title": "Praxesgroup",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-11",
+      "hosts": [
+        "area.praxesedge.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/praxesgroup/"
+    },
+    {
+      "title": "Capital Gain FX",
+      "also": [],
+      "issuer": "NSSC",
+      "date": "2026-12-11",
+      "hosts": [
+        "capitalgain-fx.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/capital-gain-fx/"
+    },
+    {
+      "title": "Ositrustees",
+      "also": [],
+      "issuer": "NSSC",
+      "date": "2026-12-11",
+      "hosts": [
+        "www.ositrustees.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/ositrustees-2/"
+    },
+    {
+      "title": "Lumeniq",
+      "also": [
+        "Lumeniq AI"
+      ],
+      "issuer": "ASC",
+      "date": "2026-12-09",
+      "hosts": [
+        "lumeniqai.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/lumeniq/"
+    },
+    {
+      "title": "Prime Ascend Way",
+      "also": [],
+      "issuer": "ASC",
+      "date": "2026-12-09",
+      "hosts": [
+        "primeascendway.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/prime-ascend-way-2/"
+    },
+    {
+      "title": "BestWorldPro",
+      "also": [],
+      "issuer": "ASC",
+      "date": "2026-12-09",
+      "hosts": [
+        "bestworldpro.com",
+        "my.bestworldpro.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/bestworldpro/"
+    },
+    {
+      "title": "Bitbanki Ltd.",
+      "also": [],
+      "issuer": "ASC",
+      "date": "2026-12-07",
+      "hosts": [],
+      "source": "https://www.securities-administrators.ca/investor-alerts/bitbanki-ltd/"
+    },
+    {
+      "title": "Velario",
+      "also": [],
+      "issuer": "ASC",
+      "date": "2026-12-07",
+      "hosts": [
+        "velario.io"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/velario/"
+    },
+    {
+      "title": "AxiTrader LLC",
+      "also": [
+        "Axi"
+      ],
+      "issuer": "ASC",
+      "date": "2026-12-04",
+      "hosts": [
+        "axi.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/axitrader-llc/"
+    },
+    {
+      "title": "Remittix",
+      "also": [],
+      "issuer": "ASC",
+      "date": "2026-12-04",
+      "hosts": [
+        "remittixpresale.io"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/remittix/"
+    },
+    {
+      "title": "AideraKernel",
+      "also": [],
+      "issuer": "AMF",
+      "date": "2026-12-04",
+      "hosts": [
+        "aiderakernel.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/aiderakernel/"
+    },
+    {
+      "title": "SwiftSkyExchange",
+      "also": [
+        "SwiftSkyExchange Ltd"
+      ],
+      "issuer": "AMF",
+      "date": "2026-12-04",
+      "hosts": [
+        "swiftskyexchange.com"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/swiftskyexchange/"
+    },
+    {
+      "title": "Niagara Pro",
+      "also": [],
+      "issuer": "OSC",
+      "date": "2026-12-03",
+      "hosts": [
+        "niagarapro.co"
+      ],
+      "source": "https://www.securities-administrators.ca/investor-alerts/niagara-pro-2/"
+    }
+  ]
+}
